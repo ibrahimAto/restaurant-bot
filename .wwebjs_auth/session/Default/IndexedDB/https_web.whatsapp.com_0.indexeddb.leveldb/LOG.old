@@ -1,0 +1,13 @@
+2026/05/22-16:44:27.280 34c0 Reusing MANIFEST C:\Users\USER\OneDrive\Desktop\restaurant-bot\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/05/22-16:44:27.304 34c0 Recovering log #21
+2026/05/22-16:44:27.392 34c0 Reusing old log C:\Users\USER\OneDrive\Desktop\restaurant-bot\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/000021.log 
+2026/05/22-16:46:16.424 3b94 Level-0 table #26: started
+2026/05/22-16:46:16.469 3b94 Level-0 table #26: 1702206 bytes OK
+2026/05/22-16:46:16.473 3b94 Delete type=0 #21
+2026/05/22-16:46:44.189 3b94 Compacting 1@1 + 1@2 files
+2026/05/22-16:46:44.367 3b94 Generated table #27@1: 39349 keys, 2225676 bytes
+2026/05/22-16:46:44.391 3b94 Generated table #28@1: 4874 keys, 161266 bytes
+2026/05/22-16:46:44.391 3b94 Compacted 1@1 + 1@2 files => 2386942 bytes
+2026/05/22-16:46:44.392 3b94 compacted to: files[ 0 0 2 0 0 0 0 ]
+2026/05/22-16:46:44.393 3b94 Delete type=2 #23
+2026/05/22-16:46:44.394 3b94 Delete type=2 #26

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Restaurant Bot</title>
+
+</head>
+
+<body style="font-family: Arial; text-align:center; margin-top:50px;">
+
+    <div style="
+        width:400px;
+        margin:auto;
+        padding:20px;
+        border:1px solid #ccc;
+        border-radius:10px;
+    ">
+
+        <h1>🍔 Restaurant Bot</h1>
+
+        <input 
+            id="message" 
+            placeholder="اكتب رسالتك"
+            style="
+                width:90%;
+                padding:10px;
+                margin-bottom:10px;
+            "
+        >
+
+        <button 
+            onclick="sendMessage()"
+            style="
+                padding:10px 20px;
+                cursor:pointer;
+            "
+        >
+            Send
+        </button>
+
+        <div 
+            id="chat"
+            style="
+                margin-top:20px;
+                text-align:left;
+                height:300px;
+                overflow:auto;
+                border:1px solid #ccc;
+                padding:10px;
+            "
+        ></div>
+
+    </div>
+
+    <script>
+
+        window.onload = function() {
+
+            const chat = document.getElementById("chat");
+
+            chat.innerHTML += `
+                <p><b>البوت:</b> أهلاً بيك 👋</p>
+            `;
+
+            chat.innerHTML += `
+                <p><b>البوت:</b> اكتب menu لعرض المنيو 🍔</p>
+            `;
+
+        };
+
+        async function sendMessage() {
+
+            const message = document.getElementById("message").value;
+
+            const response = await fetch("http://localhost:3000/message", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    message: message
+                })
+
+            });
+
+            const data = await response.text();
+
+            const chat = document.getElementById("chat");
+
+            chat.innerHTML += `
+                <div style="
+                    text-align:right;
+                    margin:10px;
+                ">
+                    <span style="
+                        background:#dcf8c6;
+                        padding:10px;
+                        border-radius:10px;
+                        display:inline-block;
+                    ">
+                        ${message}
+                    </span>
+                </div>
+            `;
+
+            chat.innerHTML += `
+                <div style="
+                    text-align:left;
+                    margin:10px;
+                ">
+                    <span style="
+                        background:#eee;
+                        padding:10px;
+                        border-radius:10px;
+                        display:inline-block;
+                    ">
+                        ${data}
+                    </span>
+                </div>
+            `;
+
+            document.getElementById("message").value = "";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
